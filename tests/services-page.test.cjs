@@ -91,8 +91,8 @@ test("all local page assets and homepage directory links resolve", () => {
     assert.ok(fs.existsSync(path.resolve(root, "services", url)), "Missing local resource: " + url);
   }
   const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  assert.match(home, /id="dcMenu"[^>]*>\s*<a href="services\/"[^>]*>Ecosystem services<\/a>/);
-  assert.match(home, /href="services\/"[^>]*>Ecosystem services<\/a>/);
+  const links = [...home.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>Ecosystem services<\/a>/g)];
+  assert.deepEqual(links.map(([, href]) => href), ["https://services.discrete.cash/", "https://services.discrete.cash/"]);
 });
 
 test("the catalog page exposes no form, rating control, or remote submission script", () => {
